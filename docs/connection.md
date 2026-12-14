@@ -1,6 +1,6 @@
 # Pairing, access and first-device tests
 
-This is a proposed architecture. No host service, remote access, device enrollment or distribution is enabled by this repository.
+This document records the design goals and testing plan. For the current implementation and setup, read the [project guide](../README.md). The first prototype uses local Keychain records and a manually selected private address. CloudKit sync remains planned.
 
 ## Three jobs with separate boundaries
 
