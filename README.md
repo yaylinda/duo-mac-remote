@@ -22,7 +22,16 @@ Practice mode runs entirely inside the app. It doesn’t connect to a computer, 
 
 ## Pair your own Mac
 
-You need an awake, unlocked Mac running macOS 15.2 or newer, and an iPhone on iOS 27.1 or newer. For a physical phone, select your development team in Signing & Capabilities, pair the phone with Xcode and enable [Developer Mode](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device). Build directly to the phone. Use a unique bundle identifier if required by your team.
+You need an awake, unlocked Mac running macOS 15.2 or newer, and an iPhone on iOS 27.1 or newer. For a physical phone, open Xcode → Settings → Apple Accounts and sign in. Connect the unlocked iPhone by USB, trust this Mac, then enable [Developer Mode](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device) on the phone. Restart and confirm when prompted.
+
+**Local signing**. Xcode manages provisioning automatically. To keep your team private and survive project regeneration, create `Local.xcconfig` in the repository root, alongside `project.yml`. This file is ignored by Git. Replace the placeholder with your team ID. Uncomment and customize the second setting only if the default bundle ID is unavailable.
+
+```xcconfig
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
+// DUO_PHONE_BUNDLE_ID = com.example.yourname.duoremote
+```
+
+Select the physical phone as the **DuoRemote** run destination. Check the selected team in Signing & Capabilities and run. A [Personal Team](https://developer.apple.com/help/account/basics/about-your-developer-account) profile expires after seven days. Run again from Xcode to refresh it. The simulator works without a team.
 
 1. Build and launch the **DuoHost** scheme on the Mac. Leave the app running. Sharing starts off. Name the Mac and choose its private IPv4 address. Use the same Wi-Fi for the first test, or the Mac’s [Tailscale address](https://tailscale.com/docs/how-to/connect-to-devices) with both devices on the same private network. The loopback option is for simulator pairing only.
 2. Click **Pair a Duo**. On the phone, tap **Pair a Mac** and scan the QR code within two minutes. Keep the code private. Approve on the Mac only if the numbers match. The separate copy option is for testing with Simulator.

@@ -1,0 +1,4 @@
+// XcodeGen regenerates the project. Put your personal DEVELOPMENT_TEAM
+// and optional unique phone bundle ID in the ignored Local.xcconfig file.
+DUO_PHONE_BUNDLE_ID = com.yaylinda.duoremote.ios
+#include? "../Local.xcconfig"

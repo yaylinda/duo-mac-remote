@@ -1,4 +1,5 @@
 name: DuoRemote
+fileGroups: [Config/Signing.xcconfig]
 options:
   createIntermediateGroups: true
   deploymentTarget:
@@ -18,10 +19,13 @@ targets:
   DuoRemote:
     type: application
     platform: iOS
+    configFiles:
+      Debug: Config/Signing.xcconfig
+      Release: Config/Signing.xcconfig
     sources: [Phone, Shared]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.yaylinda.duoremote.ios
+        PRODUCT_BUNDLE_IDENTIFIER: $(DUO_PHONE_BUNDLE_ID)
         INFOPLIST_KEY_CFBundleDisplayName: Duo Remote
         INFOPLIST_KEY_NSCameraUsageDescription: Scan the one-time pairing code shown by your Mac.
         INFOPLIST_KEY_NSLocalNetworkUsageDescription: Connect to Macs you explicitly pair to view their screens and control input.
@@ -63,6 +67,9 @@ targets:
   DuoRemoteUITests:
     type: bundle.ui-testing
     platform: iOS
+    configFiles:
+      Debug: Config/Signing.xcconfig
+      Release: Config/Signing.xcconfig
     sources: [PhoneUITests]
     dependencies:
       - target: DuoRemote
