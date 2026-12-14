@@ -33,3 +33,9 @@ Use [Device Hub](https://developer.apple.com/documentation/xcode/interacting-wit
 For early device testing, sign in to Xcode, choose the development team, pair the Duo, enable [Developer Mode](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device) and run the app directly. A [Personal Team](https://developer.apple.com/help/account/basics/about-your-developer-account) requires re-provisioning after seven days and has limited capabilities. Start with local pairing if the team cannot use CloudKit.
 
 For longer tests, use an enrolled Apple Developer Program team and an App Store Connect app record. An [internal TestFlight build](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers/) can be tested for up to 90 days without a public App Store release. The Mac companion still needs a separate installation on each Mac.
+
+### Simulator setup note
+
+The iOS 27.2 Duo runtime tested here is build `24B91016s` with identifier `com.apple.CoreSimulator.SimRuntime.iOS-27-2-iPhone19-4`. Build `24B8117` covers standard devices. On Xcode 27.2 these show the same OS version. Check `xcrun simctl list runtimes -j` for the supported device types.
+
+On two fresh simulated Duos, `simctl bootstatus` reported a data migration failure. The simulator logged a migration progress window incident, and all 35 individual migration plug-ins reported success. A temporary SwiftUI check launched and rendered. Device Hub reported a division region only when partially open, as expected. This verified the environment, not remote access or the proposed app.
