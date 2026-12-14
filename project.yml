@@ -1,0 +1,73 @@
+name: DuoRemote
+options:
+  createIntermediateGroups: true
+  deploymentTarget:
+    iOS: "27.1"
+    macOS: "15.2"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    GENERATE_INFOPLIST_FILE: YES
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: 0.1.0
+    CURRENT_PROJECT_VERSION: 1
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    ENABLE_PREVIEWS: YES
+targets:
+  DuoRemote:
+    type: application
+    platform: iOS
+    sources: [Phone, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yaylinda.duoremote.ios
+        INFOPLIST_KEY_CFBundleDisplayName: Duo Remote
+        INFOPLIST_KEY_NSCameraUsageDescription: Scan the one-time pairing code shown by your Mac.
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: Connect to Macs you explicitly pair to view their screens and control input.
+        INFOPLIST_KEY_NSFaceIDUsageDescription: Authenticate before connecting to a paired Mac.
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+    scheme:
+      testTargets: [DuoRemoteUITests]
+  DuoHost:
+    type: application
+    platform: macOS
+    sources: [Mac, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yaylinda.duoremote.host
+        INFOPLIST_KEY_CFBundleDisplayName: Duo Host
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: Accept a connection from your paired phone while sharing is enabled.
+        INFOPLIST_KEY_NSScreenCaptureUsageDescription: Share your main display with the paired phone while Desktop is selected.
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_IDENTITY: "-"
+        COMBINE_HIDPI_IMAGES: YES
+    scheme:
+      testTargets: [DuoHostTests]
+  DuoHostTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Shared
+      - path: Mac
+        excludes: [DuoHost.swift, Assets.xcassets]
+      - HostTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yaylinda.duoremote.host.tests
+        CODE_SIGN_IDENTITY: "-"
+  DuoRemoteUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [PhoneUITests]
+    dependencies:
+      - target: DuoRemote
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yaylinda.duoremote.ui-tests
+        TEST_TARGET_NAME: DuoRemote
+        TARGETED_DEVICE_FAMILY: "1"

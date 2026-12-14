@@ -128,7 +128,10 @@ enum Wire {
   static let maxControl = 4096
   static let maxImage = 2_000_000
 
-  enum Payload { case packet(Packet), jpeg(Data) }
+  enum Payload {
+    case packet(Packet)
+    case jpeg(Data)
+  }
 
   static func length(_ header: Data, video: Bool) throws -> Int {
     guard header.count == 4 else { throw RemoteError.invalid }

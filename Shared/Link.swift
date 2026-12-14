@@ -4,7 +4,7 @@ import Security
 
 enum SecureNetwork {
   // Restrict the TLS handshake to this PSK suite, including on the server.
-  static let cipher = UInt16(TLS_PSK_WITH_AES_128_GCM_SHA256)
+  static let cipher = UInt16(TLS_ECDHE_PSK_WITH_CHACHA20_POLY1305_SHA256)
   static func parameters(_ key: Data) throws -> NWParameters {
     guard key.count == 32, let suite = tls_ciphersuite_t(rawValue: cipher) else {
       throw RemoteError.invalid
@@ -13,6 +13,8 @@ enum SecureNetwork {
     let options = tls.securityProtocolOptions
     sec_protocol_options_set_min_tls_protocol_version(options, .TLSv12)
     sec_protocol_options_set_max_tls_protocol_version(options, .TLSv12)
+    sec_protocol_options_set_tls_tickets_enabled(options, false)
+    sec_protocol_options_set_tls_resumption_enabled(options, false)
     sec_protocol_options_append_tls_ciphersuite(options, suite)
     let secret = key.withUnsafeBytes { DispatchData(bytes: $0) }
     let identity = Data("DuoRemote-1".utf8).withUnsafeBytes { DispatchData(bytes: $0) }
